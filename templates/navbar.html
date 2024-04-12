@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="{{session['theme']}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='custom.css') }}">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  
+
+  <style type="text/css">
+    @font-face {
+        font-family: "My Custom Font";
+        src: url(http://www.example.org/mycustomfont.ttf) format("truetype");
+    }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg  fixed-top shadow p-2">
+  <div class="container-fluid">
+    <a class="navbar-brand add-margin-right" href="#">
+      <span style="font-family: 'Roboto';">Enviro</span>
+      <span class="p-2 text-black rounded-3" style="background-color: #FF9900; font-family: 'Roboto'; font-style: 'bold';">Lingo</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Dashboard</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Menu 2
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#">Page 1-1</a></li>
+            <li><a class="dropdown-item" href="#">Page 1-2</a></li>
+            <li><a class="dropdown-item" href="#">Page 1-3</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-fill"></i> {{ session["username"] }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li>
+              <div class="dropdown-item">
+            <div class="form-check form-switch">
+              {% if session['theme'] == "dark": %}
+                <input class="form-check-input" type="checkbox" role="switch" id="darkModeSwitch" checked>
+              {% else %}
+                <input class="form-check-input" type="checkbox" role="switch" id="darkModeSwitch">
+              {% endif %}              
+              <label class="form-check-label" for="darkModeSwitch">Dark mode</label>
+            </div>
+          </div>
+          </li>
+            <li><a class="dropdown-item" href="">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  function toggleTheme(){
+  var saveButton = document.getElementById("darkModeSwitch");
+    // Add a click event listener to the button
+    saveButton.addEventListener("change", function(event) {
+      if (saveButton.checked){
+        currentTheme="light"
+      }
+      else{
+        currentTheme="dark"
+      }
+        
+      $.ajax({ 
+            url: '/toggleTheme',
+            data:{"currentTheme":currentTheme},
+            method:"POST",
+            success: function(response) {
+              document.documentElement.setAttribute('data-bs-theme', response);
+      }
+        });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    toggleTheme();
+  });
+</script>
+
+</body>
+</html>

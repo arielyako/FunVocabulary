@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, session, redirect, url_for,jsonify, Response
 # from MySQLdb._exceptions import OperationalError
-from classes.commonFunction import fetchToDict, imageDataHandling
+from classes.commonFunction import query
 import torch
 from transformers import BlipProcessor, BlipForConditionalGeneration
 import os
@@ -56,16 +56,17 @@ class photoHandler:
             # photoList=cur.fetchall()
             # photoList=fetchToDict(cur,photoList,outputMany=True)
             # cur.close()
+            photoList=query("select * from photo")
+            if isinstance(photoList,dict):
+                photoList=[photoList]
+            return photoList
 
-            photoList=[
-                {"photoID":1,"photoDescription_byModel":"test","photoDirectory":"https://a.storyblok.com/f/178900/768x432/2d52e564d8/3297b52649c8c633f4ce147fd9b6e0c51674384446_main.jpg/m/filters:quality(95)format(webp)"},
-                {"photoID":2,"photoDescription_byModel":"test 2","photoDirectory":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMJTh0uUElVnzF-r7nhZ9UnRdHBs4ZgAdkVcSVU2HYUw&s"},
-                ]
+            # photoList=[
+            #     {"photoID":1,"photoDescription_byModel":"test","photoDirectory":"https://a.storyblok.com/f/178900/768x432/2d52e564d8/3297b52649c8c633f4ce147fd9b6e0c51674384446_main.jpg/m/filters:quality(95)format(webp)"},
+            #     {"photoID":2,"photoDescription_byModel":"test 2","photoDirectory":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMJTh0uUElVnzF-r7nhZ9UnRdHBs4ZgAdkVcSVU2HYUw&s"},
+            #     ]
 
             #create photo objects from this
-            
-            for photo in photoList:
-                self.photos[photo['photoID']]=photoClass(photo['photoID'],photo['photoDescription_byModel'],photo['photoDirectory'])
             
         except NameError as e:
             print("error: "+str(e))      
@@ -110,13 +111,11 @@ class photoHandler:
         # cur.close()
         # newID=newID['photoID']
 
-        #make new photo object
-        newID=list(self.photos.keys())[-1]+1
-        self.photos[newID]=photoClass(photoID=newID,photoDescription_byModel=imageDescription,photoDirectory="/contentResource/"+filename)
+        newphotoInstance=query(("insert into photo (photoDescription_byModel,photoDirectory) values(?,?) returning *",(imageDescription,"/contentResource/"+filename,)))
 
         # status=True
         # return jsonify({'uploadStatus':status})
-        return jsonify(self.photos[newID].__dict__)
+        return jsonify(newphotoInstance)
 
     def _deletePhoto(self,photoID):
         #delete in mysql first

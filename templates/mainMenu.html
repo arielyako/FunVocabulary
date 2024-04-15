@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,48 +9,39 @@
     <div class="container-xxl" style="margin-top:90px;">
         <div class="row justify-content-lg-start justify-content-center">
             <div class="col col-auto ms-lg-5">
-                <h3 contenteditable="True" class="pe-5" id="albumName">{{albumName}}</h3>
                 <p>click on the album title to change the title</p>
             </div>
         </div>
-
-        <!-- card lists -->
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3" id="photoListContainer">
-            {%for photo in photos.values()%}
-            <div class="col" photoId="{{photo.photoID}}">
-                <div class="card photoCard h-100">
-                    <img class="card-img-top object-fit-cover album-cover" src="{{photo.photoDirectory}}" alt="Card image cap">
-                    <div class="card-img-overlay album-cover p-2 d-flex justify-content-end">
-                        <div class="dropdown">
-                            <button class="btn p-0 end-50" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-three-dots-vertical h3" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);"></i>
-                            </button>
-                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-share-fill"></i> share</a></li>
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-link"></i> copy link</a></li>
-                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash-fill"></i> delete</a></li>
-                            </ul>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3" id="photoListPlaceholder" style="transition: 0.5s;">
+            {%for i in range(8)%}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="placeholder-glow"><div class="card-img-top object-fit-cover album-cover placeholder" alt="Card image cap" style="height:300px;"></div></div>
+                    <div class="card-body" >
+                        <div class="overflow-hidden" style="height:100px; ">
+                            <p class="placeholder-glow">
+                                <span class="placeholder col-4"></span>
+                                <span class="placeholder col-4"></span>
+                                <span class="placeholder col-6"></span>
+                                <span class="placeholder col-8"></span>
+                            </p>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text" contenteditable="true" style="height:100px; overflow-y: auto;" id="photoDescription-{{photo.photoID}}">
-                            {{photo.photoDescription_byModel}}
+                        <br>
+                        <p class="placeholder-glow">
+                            <span class="placeholder col-12"></span>
                         </p>
-
-                        <!-- buttons -->
-                        <div class="row justify-content-center">
-                            <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-{{photo.photoID}}">
-                                <button class="btn btn-primary w-100" id="editDescirptionButton-{{photo.photoID}}">go</button>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
             {%endfor%}
+        </div>
 
+        <!-- card lists -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3 d-none " style="transition: 0.5s;" id="photoListContainer">
+            
 
                 <div class="col" id="addPhotoButton">
-                    <div class="card add-essay clickable-card h-100 pictureUploadCard" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
+                    <div class="card add-essay pictureUploadCard h-100 PhotoUploadCard" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
                         <div class="card-body d-flex flex justify-content-center align-items-center">
                             <p class="fs-1 text-body-tertiary"><i class="bi bi-image-fill"></i></i>+</p>
                         </div>
@@ -112,14 +102,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <p class="card-text" contenteditable="true" style="height:100px; overflow-y: auto;" id="photoDescription-@@photoID@@">
+                    <p class="card-text user-select-none" style="height:100px; overflow-y: auto;" id="photoDescription-@@photoID@@">
                         @@description@@
                     </p>
 
                     <!-- buttons -->
                     <div class="row justify-content-center">
                         <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-@@photoID@@">
-                            <button class="btn btn-primary w-100" id="editDescirptionButton-@@photoID@@">go</button>
+                            <a class="btn btn-primary w-100" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">go</a>
                         </div>
                     </div>
                 </div>
@@ -129,27 +119,44 @@
 
 
     <script>
-        function appendNewPicture(photoID, photoDescription_byModel, photoDirectory, beforeElementID){
-        var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
-        var photoListContainer = document.getElementById("photoListContainer");
-        var newPhotoCard = photoCardTemplate.replace(/@@photoID@@/g, photoID);
+        function appendNewPhoto(photoID, photoDescription_byModel, photoDirectory){
+            var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
+            var photoListContainer = document.getElementById("photoListContainer");
+            var newPhotoCard = photoCardTemplate.replace(/@@photoID@@/g, photoID);
 
 
-        // Get the element before which you want to insert your new element
-        var beforeElement = document.getElementById("addPhotoButton");
-        console.log(beforeElement)
+            // Get the element before which you want to insert your new element
+            var beforeElement = document.getElementById("addPhotoButton");
+            console.log(beforeElement)
 
-        // Use insertBefore to insert the new element
-        beforeElement.insertAdjacentHTML('beforebegin', newPhotoCard);
-
-
-        document.getElementById("photoDescription-"+photoID).innerHTML = photoDescription_byModel;
-        document.getElementById("image-"+photoID).src = photoDirectory;
-}
+            // Use insertBefore to insert the new element
+            beforeElement.insertAdjacentHTML('beforebegin', newPhotoCard);
 
 
+            document.getElementById("photoDescription-"+photoID).innerHTML = photoDescription_byModel;
+            document.getElementById("image-"+photoID).src = photoDirectory;
+        }
 
-        function uploadPicture(){
+
+        function loadPhoto(){
+            $.ajax({
+                url:'/action/loadPhoto',
+                type:'GET',
+                success:function(response){
+                    document.getElementById("photoListPlaceholder").classList.add("d-none");
+                    document.getElementById("photoListContainer").classList.remove("d-none");
+                    response["photos"].forEach((photo)=>{
+                        appendNewPhoto(photo["photoID"],photo["photoDescription_byModel"],photo["photoDirectory"]);
+                    });
+                },
+                error:function(){
+                    console.log("error")
+                }
+            });
+
+        }
+
+        function uploadPhoto(){
             var photoUploadButton=document.getElementById("photoUploadButton");
             var photoUploadWindow=$("#photoUploadWindow");
             var fileInput = document.getElementById('photoFileUpload');
@@ -195,7 +202,7 @@
                             let photoID=newPhoto["photoID"];
                             let photoDescription_byModel=newPhoto["photoDescription_byModel"];
                             let photoDirectory=newPhoto["photoDirectory"];
-                            appendNewPicture(photoID,photoDescription_byModel,photoDirectory);
+                            appendNewPhoto(photoID,photoDescription_byModel,photoDirectory);
                     },
                     error: function(error) { 
                         console.log(error);
@@ -215,232 +222,11 @@
             });
         }
     
-        uploadPicture()
-        
+        uploadPhoto()
 
-    </script>
-
-    
-
-</body>
-=======
-<!DOCTYPE html>
-<html>
-<head>
-    <title>EnviroLingual</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-</head>
-<body>
-    {% include "navbar.html" %}
-    <div class="container-xxl" style="margin-top:90px;">
-        <div class="row justify-content-lg-start justify-content-center">
-            <div class="col col-auto ms-lg-5">
-                <h3 contenteditable="True" class="pe-5" id="albumName">{{albumName}}</h3>
-                <p>click on the album title to change the title</p>
-            </div>
-        </div>
-
-        <!-- card lists -->
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3" id="photoListContainer">
-            {%for photo in photos.values()%}
-            <div class="col" photoId="{{photo.photoID}}">
-                <div class="card photoCard h-100">
-                    <img class="card-img-top object-fit-cover album-cover" src="{{photo.photoDirectory}}" alt="Card image cap">
-                    <div class="card-img-overlay album-cover p-2 d-flex justify-content-end">
-                        <div class="dropdown">
-                            <button class="btn p-0 end-50" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-three-dots-vertical h3" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);"></i>
-                            </button>
-                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-share-fill"></i> share</a></li>
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-link"></i> copy link</a></li>
-                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash-fill"></i> delete</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text" contenteditable="true" style="height:100px; overflow-y: auto;" id="photoDescription-{{photo.photoID}}">
-                            {{photo.photoDescription_byModel}}
-                        </p>
-
-                        <!-- buttons -->
-                        <div class="row justify-content-center">
-                            <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-{{photo.photoID}}">
-                                <button class="btn btn-primary w-100" id="editDescirptionButton-{{photo.photoID}}">go</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {%endfor%}
-
-
-                <div class="col" id="addPhotoButton">
-                    <div class="card add-essay clickable-card h-100 pictureUploadCard" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
-                        <div class="card-body d-flex flex justify-content-center align-items-center">
-                            <p class="fs-1 text-body-tertiary"><i class="bi bi-image-fill"></i></i>+</p>
-                        </div>
-                    </div>
-                </div>
-
-                <button data-bs-toggle="modal" data-bs-target="#photoUploadWindow" class="btn btn-primary d-md-none position-fixed bottom-0 rounded-pill z-3 mb-3 w-auto start-50 translate-middle-x shadow"><i class="bi bi-file-earmark-image-fill"></i>+ add photo</button>
-
-        </div>
-        
-    </div>
-    
-    <div class="modal fade" id="photoUploadWindow" data-bs-backdrop="static" data-bs-keyboard="false">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                <h5 class="modal-title" id="imageUpload">Upload essay image</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" id="closeButtonUploadWindow" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <input class="form-control form-control-lg" id="photoFileUpload" type="file" accept="image/*" onchange="loadFile(event)">
-                    <img class="img-fluid mt-2" id="imagePreview">
-                    <script>
-                        var loadFile = function(event) {
-                            var output = document.getElementById('imagePreview');
-                            output.src = URL.createObjectURL(event.target.files[0]);
-                            output.onload = function() {
-                            URL.revokeObjectURL(output.src) // free memory
-                            }
-                        };
-                    </script>
-                </div>
-                
-                <div class="modal-footer">
-                    <button type="button" id="cancelUploadButton" class="btn btn-secondary" data-bs-dismiss="modal" >cancel</button>
-                    <button type="button" id="photoUploadButton" class="btn btn-primary">upload</button>
-                </div>
-            </div>
-    </div>
-    </div>
-
-    <!-- template -->
-
-    <div class="d-none" id="templateForNewPhoto">
-        <div class="col" photoId="@@photoID@@">
-            <div class="card photoCard h-100">
-                <img class="card-img-top object-fit-cover album-cover" src="" id="image-@@photoID@@" alt="Card image cap">
-                <div class="card-img-overlay album-cover p-2 d-flex justify-content-end">
-                    <div class="dropdown">
-                        <button class="btn p-0 end-50" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-three-dots-vertical h3" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);"></i>
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share-fill"></i> share</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-link"></i> copy link</a></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash-fill"></i> delete</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <p class="card-text" contenteditable="true" style="height:100px; overflow-y: auto;" id="photoDescription-@@photoID@@">
-                        @@description@@
-                    </p>
-
-                    <!-- buttons -->
-                    <div class="row justify-content-center">
-                        <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-@@photoID@@">
-                            <button class="btn btn-primary w-100" id="editDescirptionButton-@@photoID@@">go</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <script>
-        function appendNewPicture(photoID, photoDescription_byModel, photoDirectory, beforeElementID){
-        var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
-        var photoListContainer = document.getElementById("photoListContainer");
-        var newPhotoCard = photoCardTemplate.replace(/@@photoID@@/g, photoID);
-
-
-        // Get the element before which you want to insert your new element
-        var beforeElement = document.getElementById("addPhotoButton");
-        console.log(beforeElement)
-
-        // Use insertBefore to insert the new element
-        beforeElement.insertAdjacentHTML('beforebegin', newPhotoCard);
-
-
-        document.getElementById("photoDescription-"+photoID).innerHTML = photoDescription_byModel;
-        document.getElementById("image-"+photoID).src = photoDirectory;
-}
-
-
-
-        function uploadPicture(){
-            var photoUploadButton=document.getElementById("photoUploadButton");
-            var photoUploadWindow=$("#photoUploadWindow");
-            var fileInput = document.getElementById('photoFileUpload');
-            // var photoUploadWindow = bootstrap.Modal.getInstance(document.getElementById('photoUploadWindow'));
-
-            // var photoUploadWindow=new bootstrap.Modal('#photoUploadWindow', options);
-            var cancelUploadButton=document.getElementById("cancelUploadButton")
-            var closeButtonUploadWindow=document.getElementById("closeButtonUploadWindow");
-
-            photoUploadButton.addEventListener("click", function(event) {
-
-                var photoFile = document.getElementById('photoFileUpload').files[0];
-                var formData = new FormData();
-                formData.append('photoFile',photoFile);
-
-                //disable when uploading
-                photoUploadButton.disabled=true;
-                cancelUploadButton.disabled=true;
-                closeButtonUploadWindow.disabled=true;
-                fileInput.disabled=true;
-                photoUploadButton.innerHTML='<div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>'
-                
-                // photoUploadWindow._config.backdrop = 'static';
-                // photoUploadWindow._config.keyboard = false;
-
-                $.ajax({
-                    url:'/action/uploadPhoto',
-                    type:'POST',
-                    data:formData,
-                    processData: false,
-                    contentType: false,
-                    success:function(newPhoto){
-                            photoUploadWindow.modal('hide');
-                            // photoUploadWindow.hide();
-
-                            photoUploadButton.disabled=false;
-                            cancelUploadButton.disabled=false;
-                            closeButtonUploadWindow.disabled=false;
-                            fileInput.disabled=false;
-                            photoUploadButton.innerHTML='upload';
-                            // photoUploadWindow._config.backdrop = true;
-                            // photoUploadWindow._config.keyboard = true;
-                            let photoID=newPhoto["photoID"];
-                            let photoDescription_byModel=newPhoto["photoDescription_byModel"];
-                            let photoDirectory=newPhoto["photoDirectory"];
-                            appendNewPicture(photoID,photoDescription_byModel,photoDirectory);
-                    },
-                    error: function(error) { 
-                        console.log(error);
-                        alert("failed to upload, please contact the teacher. ", error)
-                        
-                        photoUploadButton.disabled=false;
-                        cancelUploadButton.disabled=false;
-                        closeButtonUploadWindow.disabled=false;
-                        fileInput.disabled=false;
-                        photoUploadButton.innerHTML='upload';
-                    } 
-
-                });
-
-                // loadPhotoList()
-                // photoUploadWindow.modal('hide');
-            });
+        window.onload=function(){
+            loadPhoto();
         }
-    
-        uploadPicture()
         
 
     </script>
@@ -448,5 +234,4 @@
     
 
 </body>
->>>>>>> 056cbc688bb183752884783ef4b501318ad5a0d7
 </html>

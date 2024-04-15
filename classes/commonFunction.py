@@ -4,6 +4,37 @@ import configparser
 cfg = configparser.ConfigParser()
 cfg.read("configFile.cfg")
 
+import sqlite3
+
+def query(query):
+    db = sqlite3.connect(cfg.get("databaseConfiguration","dbDirectory"))
+    cur=db.cursor()
+    if isinstance(query,tuple):
+        queryText=query[0]
+        queryValues=query[1]
+        response=cur.execute(queryText,queryValues)
+    else:
+        response=cur.execute(query)
+
+    response=response.fetchall()
+    container=[]
+    for row in response:
+        d={}
+        for idx,columnName in enumerate(cur.description):
+            if isinstance(row[idx],datetime.datetime):
+                d[columnName[0]] = row[idx].strftime("%Y-%m-%d %H:%M:%S")
+            else:
+                d[columnName[0]]=row[idx]
+        container.append(d)
+    
+    db.commit()
+    db.close()
+
+    if len(container)==1:
+        container=container[0]
+    return container
+    
+
 def fetchToDict(cur,fetch,outputMany=False):
     container=[]
     for obj in fetch:
@@ -27,10 +58,3 @@ def showDIV(content):
         return content
     else:
         return content
-
-def imageDataHandling(list):
-    for ele in list:
-        if ele["photoDirectory"]:
-            ele["photoDirectory"]=f"/cmphotos/{ele['photoDirectory']}"
-        else:
-            ele["photoDirectory"]=configFile.visualConfig['imagePlaceholder']

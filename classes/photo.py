@@ -96,25 +96,8 @@ class photoHandler:
         photoFileOpened=Image.open(photoFile)
         imageDescription=self._generateDescription(photoFileOpened)
 
-        #save to database
-        # cur=self.mysql.connection.cursor()
-        # cur.execute(f"insert into cmphoto (albumID,photoDescription_byModel,photoDirectory,cover) values (%s,%s,%s,%s)",(self.albumID,imageDescription,filename,cover))
-        # self.mysql.connection.commit()
-        # cur.close()
-
-        #get the new ID
-        # cur=self.mysql.connection.cursor()
-        # cur.execute(f"select photoID from cmphoto where albumID=%s order by photoID desc limit 1",(self.albumID,))
-        # self.mysql.connection.commit()
-        # newID=cur.fetchall()
-        # newID=fetchToDict(cur,newID,outputMany=False)
-        # cur.close()
-        # newID=newID['photoID']
-
         newphotoInstance=query(("insert into photo (photoDescription_byModel,photoDirectory) values(?,?) returning *",(imageDescription,"/contentResource/"+filename,)))
 
-        # status=True
-        # return jsonify({'uploadStatus':status})
         return jsonify(newphotoInstance)
 
     def _deletePhoto(self,photoID):
@@ -142,10 +125,15 @@ class photoHandler:
     
 
 class photoClass:
-    def __init__(self,photoID,photoDescription_byModel,photoDirectory):
+    def __init__(self,photoID,photoDescription_byModel=None,photoDirectory=None):
         self.photoID=photoID
-        self.photoDescription_byModel=photoDescription_byModel
-        self.photoDirectory=photoDirectory
+        if photoDescription_byModel and photoDirectory:
+            self.photoDescription_byModel=photoDescription_byModel
+            self.photoDirectory=photoDirectory
+        else:
+            photoInstance=query(("select * from photo where photoID=?",(photoID,)))
+            self.photoDescription_byModel=photoInstance["photoDescription_byModel"]
+            self.photoDirectory=photoInstance["photoDirectory"]
     
         
 

@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for,js
 import os
 import json
 import concurrent.futures
-from classes.photo import photoHandler
+from classes.photo import photoHandler, photoClass
 import configparser
 import sqlite3
 
@@ -24,14 +24,18 @@ def make_session_permanent():
 @app.route("/",methods=["POST","GET"])
 def home():
     g.photoHandler = photoHandler()
-    session["theme"]="dark"
+    if "theme" not in session:
+        session["theme"]="dark"
     session["username"]="beta Tester"
+    if "language" not in session:
+        session["language"]={"zh":"selected","jp":"","id":""}
     return render_template("mainMenu.html")
 
 @app.route('/learning/<photoID>')
 def vocabularyAndGrammarLearning(photoID):
     session["learningID"]=photoID
-    return "hello "+photoID
+    photo=photoClass(photoID)
+    return render_template("learning.html",photo=photo)
 
 @app.route('/contentResource/<filename>')
 def retreiveImage(filename):
@@ -65,4 +69,18 @@ def uploadPhoto():
 @app.route("/testing",methods=["POST","GET"])
 def testing():
     pass
+
+@app.route("/languageToggle",methods=["POST"])
+def languageToggle():
+    selectedLanguage=request.form["selectedLanguage"]
+    session["language"]={k: ("selected" if k == selectedLanguage else "") for k, v in session["language"].items()}
+    return Response(status=204)
+
+@app.route("/learning/translate",methods=["POST"])
+def translate():
+    newWord=request.form["newWord"]
+    tlID=request.form["tlID"]
+    if tlID=="empty":
+        tlID="received"
+    return jsonify({"wordTranslation":newWord,"tlID":tlID})
     

@@ -20,3 +20,45 @@
 .album-cover{
     height:300px;
 }
+
+.learn-button:hover:after{
+    background-color:#f7992e;
+    content:"Let's learn this!";
+}
+
+/* Remove rounded corners for screens smaller than 'md' (768px) */
+@media (max-width: 767.98px) {
+    .rounded-md {
+      border-radius: 0;
+    }
+  }
+  
+  /* Apply rounded corners for screens 'md' (768px) and larger */
+  @media (min-width: 768px) {
+    
+    
+    .photo-and-description{
+        height:80vh;
+    }
+    
+  }
+
+  @media (min-width: 992px) {
+
+    .rounded-md {
+        border-radius: 1rem;
+      }
+    
+    .photo-and-description{
+        height:auto;
+        max-height:780px;
+    }
+
+    .note-grammar-container{
+      max-height:500px;
+      height:auto;
+    }
+        
+    
+  }
+  

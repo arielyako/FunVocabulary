@@ -24,21 +24,21 @@
 
 <nav class="navbar bg-body-tertiary navbar-expand-lg fixed-top shadow p-2">
   <div class="container-fluid">
-    <a class="navbar-brand add-margin-right" href="#">
+    <a class="navbar-brand add-margin-right" href="/">
       <span style="font-family: 'Roboto';">Enviro</span>
       <span class="p-2 text-black rounded-3" style="background-color: #FF9900; font-family: 'Roboto'; font-style: 'bold';">Lingo</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse ms-auto" id="navbarNav">
+    <div class="collapse navbar-collapse ms-auto flex-column flex-lg-row mt-3 mt-lg-1" id="navbarNav">
       
-      <ul class="nav nav-pills ms-auto text-body">
+      <ul class="navbar-nav nav nav-pills ms-auto text-body">
         <li class="nav-item">
-          <a class="nav-link active bg-body-secondary text-body" href="/">My Photos</a>
+          <a class="nav-link text-body" href="/">My Photos</a>
         </li>
         <li class="nav-item">
           {%if session['learningID']%}
-            <a class="nav-link text-body" href="/learning/{{session['learningID']}}">Learning</a>
+            <a class="nav-link text-body " href="/learning/{{session['learningID']}}">Learning</a>
           {%else%}
             <a class="nav-link text-body disabled" href="">Learning</a>
             {%endif%}
@@ -48,10 +48,10 @@
           
           <div class="input-group">
             <div class="input-group-text"><i class="bi bi-globe"></i></div>
-            <select class="form-select mb-0" aria-label="Large select example">
-              <option selected value="zh"><span class="fi fi-ID"></span> tw</option>
-              <option value="id">🇯🇵</option>
-              <option value="id">🇮🇩</option>
+            <select class="form-select mb-0" id="language">   
+              <option {{session['language']['zh']}} value="zh"><span class="fi fi-ID"></span> tw</option>
+              <option {{session['language']['jp']}} value="jp">🇯🇵</option>
+              <option {{session['language']['id']}} value="id">🇮🇩</option>
             </select>
           </div>
         </li>
@@ -75,10 +75,6 @@
             <li><a class="dropdown-item" href="">Logout</a></li>
           </ul>
         </li>
-      </ul>
-
-      <ul class="navbar-nav">
-        
       </ul>
     </div>
   </div>
@@ -106,8 +102,25 @@
         });
     });
   }
+
+  function languageToggle(){
+    let language=document.getElementById("language")
+    language.addEventListener("change",function(){
+      let selectedLanguage=language.options[language.selectedIndex].value;
+      console.log(selectedLanguage)
+      $.ajax({
+        url: "/languageToggle",
+        data:{"selectedLanguage":selectedLanguage},
+        method: "POST",
+        success: function(){}
+      });
+    });
+
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     toggleTheme();
+    languageToggle();
   });
 </script>
 

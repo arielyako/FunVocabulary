@@ -3,6 +3,7 @@ import os
 import json
 import concurrent.futures
 from classes.photo import photoHandler, photoClass
+from classes.vocabulary import vocabulary
 import configparser
 import sqlite3
 
@@ -80,7 +81,15 @@ def languageToggle():
 def translate():
     newWord=request.form["newWord"]
     tlID=request.form["tlID"]
+    g.vocabulary=vocabulary()
+    translatedVocabulary=g.vocabulary._translateNew(newWord)
     if tlID=="empty":
-        tlID="received"
-    return jsonify({"wordTranslation":newWord,"tlID":tlID})
+        tlID=translatedVocabulary["translationID"]
+    return jsonify({"wordTranslation":translatedVocabulary["test_tl"],"tlID":tlID})
+
+@app.route("/learning/loadVocabularies",methods=["GET"])
+def loadVocabularies():
+    g.vocabulary=vocabulary()
+    vocabularies=g.vocabulary._load()
+    return jsonify(vocabularies)
     

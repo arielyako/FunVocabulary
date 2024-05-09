@@ -20,8 +20,7 @@ photoStorageFolder=cfg.get('fileStorageConfig','photoStorage')
 modelFolder=cfg.get('fileStorageConfig','modelFolder')
 
 class photoHandler:
-    def __init__(self,mysql=None):
-        self.mysql=mysql
+    def __init__(self):
         self.photos={}
         if torch.cuda.is_available():
             self.device="cuda"

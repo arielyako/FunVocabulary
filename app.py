@@ -18,6 +18,8 @@ app = Flask(__name__)
 app.config['SECRET_KEY']=cfg.get("flaskAppConfig","secretKey")
 app.config['SESSION_TYPE'] = 'filesystem'
 
+photoHandler()._initializeModel()
+
 @app.before_request
 def make_session_permanent():
     session.permanent = False
@@ -82,10 +84,14 @@ def translate():
     newWord=request.form["newWord"]
     tlID=request.form["tlID"]
     g.vocabulary=vocabulary()
-    translatedVocabulary=g.vocabulary._translateNew(newWord)
     if tlID=="empty":
+        translatedVocabulary=g.vocabulary._translateNew(newWord)
         tlID=translatedVocabulary["translationID"]
-    return jsonify({"wordTranslation":translatedVocabulary["test_tl"],"tlID":tlID})
+    else:
+        translatedVocabulary=g.vocabulary._modifyTranslation(tlID,newWord)
+        if newWord is None:
+            pass
+    return jsonify({"wordTranslation":translatedVocabulary["test_tl"],"translationID":translatedVocabulary["translationID"]})
 
 @app.route("/learning/loadVocabularies",methods=["GET"])
 def loadVocabularies():

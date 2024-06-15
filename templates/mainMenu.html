@@ -6,7 +6,7 @@
 </head>
 <body>
     {% include "navbar.html" %}
-    <div class="container-xxl" style="margin-top:90px;">
+    <div class="container-xxl p-0 p-md-2" style="margin-top:90px;">
         <div class="row justify-content-lg-start justify-content-center">
             <div class="col col-auto ms-lg-5">
                 <p>click on the album title to change the title</p>
@@ -40,8 +40,8 @@
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3 d-none " style="transition: 0.5s;" id="photoListContainer">
             
 
-                <div class="col" id="addPhotoButton">
-                    <div class="card add-essay pictureUploadCard h-100 PhotoUploadCard" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
+                <div class="col p-0 p-md-2" id="addPhotoButton">
+                    <div class="card add-essay pictureUploadCard h-100 PhotoUploadCard rounded-4" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
                         <div class="card-body d-flex flex justify-content-center align-items-center">
                             <p class="fs-1 text-body-tertiary"><i class="bi bi-image-fill"></i></i>+</p>
                         </div>
@@ -58,7 +58,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                <h5 class="modal-title" id="imageUpload">Upload essay image</h5>
+                <h5 class="modal-title" id="imageUpload">{{config.localization["photopage"]["uploadWindowTitle"][session["language"]]}}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" id="closeButtonUploadWindow" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -76,8 +76,8 @@
                 </div>
                 
                 <div class="modal-footer">
-                    <button type="button" id="cancelUploadButton" class="btn btn-secondary" data-bs-dismiss="modal" >cancel</button>
-                    <button type="button" id="photoUploadButton" class="btn btn-primary">upload</button>
+                    <button type="button" id="cancelUploadButton" class="btn btn-secondary" data-bs-dismiss="modal" >{{config.localization["photopage"]["cancelButton"][session["language"]]}}</button>
+                    <button type="button" id="photoUploadButton" class="btn btn-primary">{{config.localization["photopage"]["uploadButton"][session["language"]]}}</button>
                 </div>
             </div>
     </div>
@@ -87,17 +87,17 @@
 
     <div class="d-none" id="templateForNewPhoto">
         <div class="col" photoId="@@photoID@@">
-            <div class="card photoCard h-100">
-                <img class="card-img-top object-fit-cover album-cover" src="" id="image-@@photoID@@" alt="Card image cap">
+            <div class="card photoCard h-100 rounded-4 z-0">
+                <img class="card-img-top object-fit-cover album-cover rounded-top-4 z-0" src="" id="image-@@photoID@@" alt="Card image cap">
                 <div class="card-img-overlay album-cover p-2 d-flex justify-content-end">
                     <div class="dropdown">
                         <button class="btn p-0 end-50" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-three-dots-vertical h3" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);"></i>
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-share-fill"></i> share</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-link"></i> copy link</a></li>
-                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash-fill"></i> delete</a></li>
+                        <ul class="dropdown-menu z-3" aria-labelledby="dropdownMenuButton">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-share-fill"></i> {{config.localization["photopage"]["shareButton"][session["language"]]}}</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-link"></i> {{config.localization["photopage"]["copyLinkButton"][session["language"]]}}</a></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash-fill"></i> {{config.localization["photopage"]["deleteButton"][session["language"]]}}</a></li>
                         </ul>
                     </div>
                 </div>
@@ -109,7 +109,7 @@
                     <!-- buttons -->
                     <div class="row justify-content-center">
                         <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-@@photoID@@">
-                            <a class="btn btn-primary w-100" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">go</a>
+                            <a class="btn btn-primary w-100 learn-button rounded-pill" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">{{config.localization["photopage"]["goButton"][session["language"]]}}</a>
                         </div>
                     </div>
                 </div>
@@ -119,6 +119,8 @@
 
 
     <script>
+        
+
         function appendNewPhoto(photoID, photoDescription_byModel, photoDirectory){
             var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
             var photoListContainer = document.getElementById("photoListContainer");
@@ -221,12 +223,23 @@
                 // photoUploadWindow.modal('hide');
             });
         }
-    
-        uploadPhoto()
 
-        window.onload=function(){
-            loadPhoto();
-        }
+        getLocalization().then(function(result) {
+            var language = result.language;
+            var localization = result.localization;
+            console.log(language, localization);
+
+            uploadPhoto();
+            window.onload=function(){
+                loadPhoto();
+            }
+        }).catch(function(error) {
+            console.error("Error: ", error);
+        });
+    
+        
+
+        
         
 
     </script>

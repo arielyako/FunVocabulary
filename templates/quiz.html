@@ -1,0 +1,164 @@
+<html>
+    <body>
+        {% include "navbar.html" %}
+        <div class="container-md d-flex align-items-center flex-column" style="margin-top:90px;">
+            <div class="d-flex align-items-center flex-column col-12 col-lg-6" id="quizContainer">
+                {%for i in range(5)%}
+                    <div class="w-100 bg-body-tertiary rounded-2 p-3 py-4 m-2">
+                        <p class="placeholder-glow m-0">
+                            <span class="col-12 placeholder"></span>
+                        </p>
+                        
+                    </div>
+                {%endfor%}
+            </div>
+            <div id="feedbackContainer"></div>
+            <button class="btn btn-primary mt-3 px-4 rounded-pill" id="submitButton" disabled="true">submit</button>              
+        </div>
+    </body>
+    <script>
+        function appendNewQuizField(idx,nativeWord,translationID){
+                // Get the container
+                let quizContainer = document.getElementById("quizContainer");
+
+                // Create a new div element
+                let newElement = document.createElement("div");
+                newElement.className = "input-group mb-2";
+                newElement.setAttribute("tlID", "empty");
+
+                //create span
+                let newSpan1 = document.createElement("span");
+                newSpan1.className="input-group-text w-50"
+                newSpan1.innerHTML = nativeWord
+
+                // Create a new input element
+                let newInput = document.createElement("input");
+                newInput.type = "text";
+                newInput.className = "form-control text-center col-5";
+                newInput.placeholder = "English word...";
+                newInput.setAttribute("aria-label", "english word");
+                newInput.id = "englishWord-" + idx;
+                newInput.setAttribute("tlID", translationID);
+
+                // Append the input and span elements to the new div element
+                newElement.appendChild(newSpan1);
+                newElement.appendChild(newInput);
+                
+
+                // Append the new div element to the container
+                quizContainer.appendChild(newElement);
+                
+                return newInput
+            }
+
+        function loadQuiz(){
+            $.ajax({
+                url:"/quiz/loadQuiz",
+                method:"GET",
+                success:function(response){
+                    let quizContainer=document.getElementById("quizContainer");
+                    quizContainer.innerHTML="";
+                    let answerFields={};
+                    response.forEach((quizItem)=>{
+                        console.log(quizItem);
+                        newInput=appendNewQuizField(quizItem["translationID"],quizItem["nativeWord"],quizItem["translationID"]);
+                        answerFields[quizItem["translationID"]]=newInput;
+                        document.getElementById("submitButton").disabled=false;
+                    
+                    }
+                    );
+                    console.log(answerFields)
+                    submitAnswers(answerFields);
+                    
+                }
+            })
+        }
+
+        function submitAnswers(answerFields){
+            let submitButton=document.getElementById("submitButton");
+            submitButton.addEventListener("click",function(){
+                submitButton.disabled=true;
+                let answers={};
+                Object.entries(answerFields).forEach(([answerID,answerField])=>{
+                    answers[answerID]=answerField.value;
+                });
+                console.log(answers)
+                $.ajax({
+                    url:"/quiz/submitAnswer",
+                    method:"POST",
+                    data:{"answers":JSON.stringify(answers)},
+                    success:function(responses){
+                        let symbol;
+                        let correctCount=0;
+                        let wrongCount=0;
+
+                        Object.entries(answerFields).forEach(([answerID,answerField])=>{
+                            let response=responses[answerID];
+                            
+                            answerField.disabled=true;
+                            if(response["correct"]){
+                                answerField.classList.add("text-success");
+                                symbol="✅";
+                                correctCount=correctCount+1;
+                            }
+                            else{
+                                answerField.classList.add("text-danger");
+                                symbol="❌";
+                                wrongCount=wrongCount+1;
+                            }
+                            answerField.value=response["correctAnswer"]+" "+symbol;
+                        });
+                        //create retry button
+                        retryButton=document.createElement("button");
+                        retryButton.className="btn btn-primary mt-3 px-4 rounded-pill";
+                        retryButton.id="retryButton"
+                        retryButton.innerText="retry"
+                        submitButton.parentNode.replaceChild(retryButton, submitButton);
+
+                        //display result
+                        displayResult(correctCount,wrongCount);
+                        retry();
+                    },
+                    error:function(){
+
+                    }
+
+                })
+            })
+        }
+
+        function displayResult(correctCount,wrongCount){
+            let feedbackContainer=document.getElementById("feedbackContainer");
+            feedbackContainer.className="bg-body-secondary col-12 col-md-4 py-3 my-2 d-flex align-items-center flex-column rounded-3";
+            
+            let score=(correctCount/(correctCount+wrongCount))*100;
+            feedbackContainer.innerHTML=`<p>score</p><p class="fs-2">${score}/100</p>`;
+        }
+
+        function retry(){
+            let retryButton=document.getElementById("retryButton");
+            let feedbackContainer=document.getElementById("feedbackContainer");
+
+            submitButton=document.createElement("button");
+            submitButton.className="btn btn-primary mt-3 px-4 rounded-pill";
+            submitButton.id="submitButton";
+            submitButton.innerText="submit";
+
+            
+
+            retryButton.addEventListener("click",function(){
+                retryButton.disabled=true;
+                loadQuiz();
+                feedbackContainer.innerHTML="";
+                feedbackContainer.removeAttribute("class");
+                retryButton.parentNode.replaceChild(submitButton, retryButton);
+            });
+
+        }
+        
+        window.onload=function(event){
+            loadQuiz();
+        }
+        
+    </script>
+</html>

@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script src="{{ url_for('static', filename='common.js')}}"></script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css">
@@ -26,7 +27,7 @@
   <div class="container-fluid">
     <a class="navbar-brand add-margin-right" href="/">
       <span style="font-family: 'Roboto';">Enviro</span>
-      <span class="p-2 text-black rounded-3" style="background-color: #FF9900; font-family: 'Roboto'; font-style: 'bold';">Lingo</span></a>
+      <span class="p-2 text-black rounded-3" style="background-color: #FF9900; font-family: 'Roboto'; font-style: 'bold';">Lingual</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -34,24 +35,30 @@
       
       <ul class="navbar-nav nav nav-pills ms-auto text-body">
         <li class="nav-item">
-          <a class="nav-link text-body" href="/">My Photos</a>
+          <a class="nav-link text-body" href="/">{{config.localization["navigationBar"]["myPhotos"][session["language"]]}}</a>
         </li>
         <li class="nav-item">
           {%if session['learningID']%}
-            <a class="nav-link text-body " href="/learning/{{session['learningID']}}">Learning</a>
+            <a class="nav-link text-body " href="/learning/{{session['learningID']}}">{{config.localization["navigationBar"]["learning"][session["language"]]}}</a>
           {%else%}
-            <a class="nav-link text-body disabled" href="">Learning</a>
+            <a class="nav-link text-body disabled" href="">{{config.localization["navigationBar"]["learning"][session["language"]]}}</a>
             {%endif%}
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-body" href="/quiz">{{config.localization["navigationBar"]["quiz"][session["language"]]}}</a>
         </li>
 
         <li class="nav-item">
           
           <div class="input-group">
             <div class="input-group-text"><i class="bi bi-globe"></i></div>
-            <select class="form-select mb-0" id="language">   
-              <option {{session['language']['zh']}} value="zh"><span class="fi fi-ID"></span> tw</option>
-              <option {{session['language']['jp']}} value="jp">🇯🇵</option>
-              <option {{session['language']['id']}} value="id">🇮🇩</option>
+            <select class="form-select mb-0" id="language">
+              {%for supportedLanguage in config.supportedLanguage%}
+                {%if session["language"]==supportedLanguage%} <option value="{{supportedLanguage}}" selected>{{supportedLanguage}}</option>{%else%}<option value="{{supportedLanguage}}">{{supportedLanguage}}</option> {%endif%}
+              {%endfor%}
+              <!-- {%if session["language"]=="zh"%} <option value="zh" selected>tw</option>{%else%}<option value="zh">tw</option> {%endif%}
+              {%if session["language"]=="jp"%} <option value="jp" selected>🇯🇵</option>{%else%}<option value="jp">🇯🇵</option>{%endif%}
+              {%if session["language"]=="id"%} <option value="id" selected>🇮🇩</option>{%else%}<option value="id">🇮🇩</option>{%endif%} -->
             </select>
           </div>
         </li>
@@ -112,7 +119,7 @@
         url: "/languageToggle",
         data:{"selectedLanguage":selectedLanguage},
         method: "POST",
-        success: function(){}
+        success: function(){location.reload();}
       });
     });
 

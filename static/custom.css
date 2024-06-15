@@ -14,16 +14,31 @@
 .photoCard:hover{
     border-color:#f7992e;
     transition:0.5s;
-    background-image: radial-gradient(at 27% 24%, hsla(24, 55%, 73%, 0.41) 0px, transparent 50%), radial-gradient(at 64% 0%, hsla(298, 69%, 73%, 0.24) 0px, transparent 50%);
+    background-image: radial-gradient(at 70% 60%, hsla(24, 55%, 73%, 0.41) 0px, transparent 50%), radial-gradient(at 64% 0%, hsla(298, 69%, 73%, 0.24) 0px, transparent 50%);
 }
 
 .album-cover{
     height:300px;
+    object-fit: cover;
 }
 
-.learn-button:hover:after{
+.learn-button{
+  background-color:#f7992e;
+  transition:0.2s;
+  border:none;
+}
+
+.learn-button:hover{
+  background: linear-gradient(to right, #bb5128, #f09819);
+  border:none;
+}
+/* .learn-button:hover:after{
     background-color:#f7992e;
     content:"Let's learn this!";
+} */
+
+#feedbackContainer{
+  transition: all 0.4s ease-out;
 }
 
 /* Remove rounded corners for screens smaller than 'md' (768px) */
@@ -35,7 +50,6 @@
   
   /* Apply rounded corners for screens 'md' (768px) and larger */
   @media (min-width: 768px) {
-    
     
     .photo-and-description{
         height:80vh;
@@ -58,7 +72,24 @@
       max-height:500px;
       height:auto;
     }
-        
     
+    .learn-button{
+      visibility:hidden;
+      position: relative;
+      top: -20px;
+      opacity:0;
+      transition: all 0.2s ease-out;
+    }
+    
+    .photoCard:hover .learn-button{
+      visibility:visible;
+      top:0;
+      opacity:1;
+    }
+
+    /* .photoCard:hover .album-cover{
+      transform: scale(1.05);
+      transition: transform 0.25s ease-in-out;
+    } */
   }
   

@@ -7,7 +7,7 @@
                     <img class="w-100 rounded-md photo-and-description shadow" src="{{photo.photoDirectory}}" id="image-@@photoID@@" alt="Card image cap" style="max-height:900px; object-fit: cover;">
                 </div>
                 <div class="col col-12 col-md-4 rounded-md p-4 py-4 shadow photo-and-description overflow-y-auto bg-body-tertiary" style="max-height:900px">
-                    <h5>English Description</h5>
+                    <h5>{{config.localization["learning"]["englishDescription"][session["language"]]}}</h5>
                     <p class="lh-base user-select-none">{{photo.photoDescription_byModel}}</p>
 
                     <h5>Translation</h5>
@@ -22,7 +22,7 @@
             <div class="row note-grammar-container d-flex align-items-stretch">
                 <div class="col-lg px-0 pe-lg-3">
                     <div class="card note-grammar-container h-100 border-0 ">
-                        <h5 class="card-header text-center text-light" style="background-color: #d68c1da1;"><i class="bi bi-journals"></i> New Vocabularies Note</h5>
+                        <h5 class="card-header text-center text-light" style="background-color: #d68c1da1;"><i class="bi bi-journals"></i> {{config.localization["learning"]["newVocabularyNotes"][session["language"]]}}</h5>
                         <div class="card-body overflow-y-auto p-4 bg-body-secondary rounded-bottom" id="newWordContainer"> 
                             {%for i in range(3)%}<p class="placeholder-glow"><span class="col-12 placeholder"></span></p>{%endfor%}           
                         </div>
@@ -31,8 +31,8 @@
         
                 <div class="col-lg px-0 ">
                     <div class="card note-grammar-container h-100 border-0">
-                        <h5 class="card-header text-center" style="background-color: #d68c1da1;"><i class="bi bi-lightbulb"></i> Grammar Explanation</h5>
-                        <div class="card-body p-4 overflow-y-auto bg-body-tertiary rounded-bottom">
+                        <h5 class="card-header text-center" style="background-color: #d68c1da1;"><i class="bi bi-lightbulb"></i> {{config.localization["learning"]["grammarExplanation"][session["language"]]}}</h5>
+                        <div class="card-body p-4 overflow-y-auto bg-body-tertiary rounded-bottom" id="grammarExplanation">
                             {%for a in range(5)%}
                                 <p class="placeholder-glow">
                                     <span class="placeholder col-12"></span>
@@ -165,7 +165,7 @@
                                 }
                             console.log(response)
                             response.forEach((translatedVocabulary,idx)=>{
-                                appendNewWordField(idx,translatedVocabulary["en_word"],translatedVocabulary["test_tl"],translatedVocabulary["translationID"]);
+                                appendNewWordField(idx,translatedVocabulary["en_word"],translatedVocabulary["tl"],translatedVocabulary["translationID"]);
                             })
                             if(response.length<3){
                         
@@ -175,7 +175,7 @@
                                 newWordListener();
                             }
                             else{
-                                appendNewWordField(response.length,"","");
+                                appendNewWordField(response.length,"","","empty");
                                 newWordListener();
                             }
 
@@ -184,6 +184,24 @@
                 })
             }
 
+            function loadGrammar(){
+                $.ajax({
+                    url:"/learning/loadGrammar",
+                    type:"GET",
+                    success:function(response){
+                        let explanation=response["explanation"];
+                        document.getElementById("grammarExplanation").innerText=explanation;
+                    }
+                })
+            }
+
+            getLocalization().then(function(result) {
+                var language = result.language;
+                var localization = result.localization;
+            }).catch(function(error) {
+                console.error("Error: ", error);
+            });
+            
             // newWordListener();
             window.onload = (event) => {
                 loadVocabularies();

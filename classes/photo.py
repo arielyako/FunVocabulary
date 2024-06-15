@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, redirect, url_for,jsonify, Response
+from flask import Flask, render_template, request, session, redirect, url_for,jsonify, Response,current_app
 # from MySQLdb._exceptions import OperationalError
 from classes.commonFunction import query
 import torch
@@ -31,7 +31,8 @@ class photoHandler:
         self.photos={}
     
     def _initializeModel(self):
-        if self.model is None and self.processor is None:
+        # if self.model is None and self.processor is None:
+        if "img_processor" not in current_app.config or "img_model" not in current_app.config:
             current_dir = os.path.dirname(os.path.realpath(__file__))
 
             # Specify the path to the model
@@ -39,9 +40,11 @@ class photoHandler:
             modelPath = os.path.join(current_dir, '..', 'model', 'blip-image-captioning-large','BlipForConditionalGeneration')
 
             with tqdm(total=2, desc="Loading model", ncols=70) as pbar:
-                self.processor=BlipProcessor.from_pretrained(processorPath)
+                #self.processor=BlipProcessor.from_pretrained(processorPath)
+                current_app.config["img_processor"]=BlipProcessor.from_pretrained(processorPath)
                 pbar.update(1)
-                self.model=BlipForConditionalGeneration.from_pretrained(modelPath).to(self.device)
+                #self.model=BlipForConditionalGeneration.from_pretrained(modelPath).to(self.device)
+                current_app.config["img_model"]=BlipForConditionalGeneration.from_pretrained(modelPath).to(self.device)
                 pbar.update(1)
 
 
@@ -72,15 +75,17 @@ class photoHandler:
         
 
     def _generateDescription(self,photoFile):
-        if self.processor is None or self.model is None:
-            print("initializing")
-            self._initializeModel()
+        
+        self._initializeModel()
 
-        inputs = self.processor(photoFile, return_tensors="pt").to(self.device)
+        inputs = current_app.config["img_processor"](photoFile, return_tensors="pt").to(self.device)
+        #inputs = self.processor(photoFile, return_tensors="pt").to(self.device)
 
         #generate output with model
-        out = self.model.generate(**inputs)
-        imageDescription=self.processor.decode(out[0], skip_special_tokens=True)
+        out = current_app.config["img_model"].generate(**inputs)
+        #out = self.model.generate(**inputs)
+        imageDescription=current_app.config["img_processor"].decode(out[0], skip_special_tokens=True)
+        #imageDescription=self.processor(out[0], skip_special_tokens=True)
 
         return imageDescription
     
@@ -99,28 +104,6 @@ class photoHandler:
 
         return jsonify(newphotoInstance)
 
-    def _deletePhoto(self,photoID):
-        #delete in mysql first
-        try:
-            cur=self.mysql.connection.cursor()
-            cur.execute(f"delete from cmphoto where photoID=%s",(photoID,))
-            self.mysql.connection.commit()
-            cur.close()
-
-            #delete the photo from fileStorage
-            os.remove(os.path.join(rootFolder,photoStorageFolder,self.photos[photoID].photoDirectory))
-            
-            #update the photo objects
-            self.photos.pop(photoID,None)
-            self._updateStatus()
-
-            return Response(status=204)
-        except OperationalError as e:
-            print("error: "+str(e))
-
-    def _unloadModel(self):
-        self.processor=None
-        self.model=None
     
 
 class photoClass:

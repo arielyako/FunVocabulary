@@ -4,14 +4,14 @@
         <div class="container-lg " style="margin-top:90px;">
             <div class="row d-flex justify-content-evenly">
                 <div class="col col-12 col-md-8 p-0 px-md-0 pe-lg-4">
-                    <img class="w-100 rounded-md photo-and-description shadow" src="{{photo.photoDirectory}}" id="image-@@photoID@@" alt="Card image cap" style="max-height:900px; object-fit: cover;">
+                    <img class="w-100 rounded-md photo-and-description shadow rounded-4" src="{{photo.photoDirectory}}" id="image-@@photoID@@" alt="Card image cap" style="max-height:900px; object-fit: cover;">
                 </div>
-                <div class="col col-12 col-md-4 rounded-md p-4 py-4 shadow photo-and-description overflow-y-auto bg-body-tertiary" style="max-height:900px">
+                <div class="col col-12 col-md-4 rounded-4 rounded-md p-4 py-4 shadow photo-and-description overflow-y-auto bg-body-tertiary" style="max-height:900px">
                     <h5>{{config.localization["learning"]["englishDescription"][session["language"]]}}</h5>
                     <p class="lh-base user-select-none">{{photo.photoDescription_byModel}}</p>
 
-                    <h5>Translation</h5>
-                    <p class="lh-base user-select-none">{{photo.photoDescription_byModel}}</p>
+                    <!-- <h5>Translation</h5>
+                    <p class="lh-base user-select-none">{{photo.photoDescription_byModel}}</p> -->
 
                 
                 </div>
@@ -19,9 +19,9 @@
         </div>
 
         <div class="container-lg mt-md-5 mb-4">
-            <div class="row note-grammar-container d-flex align-items-stretch">
+            <div class="row note-grammar-container d-flex align-items-stretch ">
                 <div class="col-lg px-0 pe-lg-3">
-                    <div class="card note-grammar-container h-100 border-0 ">
+                    <div class="card note-grammar-container h-100 border-0 rounded-4 rounded-md">
                         <h5 class="card-header text-center text-light" style="background-color: #d68c1da1;"><i class="bi bi-journals"></i> {{config.localization["learning"]["newVocabularyNotes"][session["language"]]}}</h5>
                         <div class="card-body overflow-y-auto p-4 bg-body-secondary rounded-bottom" id="newWordContainer"> 
                             {%for i in range(3)%}<p class="placeholder-glow"><span class="col-12 placeholder"></span></p>{%endfor%}           
@@ -30,7 +30,7 @@
                 </div>
         
                 <div class="col-lg px-0 ">
-                    <div class="card note-grammar-container h-100 border-0">
+                    <div class="card note-grammar-container h-100 border-0 rounded-4 rounded-md">
                         <h5 class="card-header text-center" style="background-color: #d68c1da1;"><i class="bi bi-lightbulb"></i> {{config.localization["learning"]["grammarExplanation"][session["language"]]}}</h5>
                         <div class="card-body p-4 overflow-y-auto bg-body-tertiary rounded-bottom" id="grammarExplanation">
                             {%for a in range(5)%}
@@ -119,7 +119,7 @@
                 let newInput = document.createElement("input");
                 newInput.type = "text";
                 newInput.className = "form-control text-center col-5";
-                newInput.placeholder = "new word...";
+                newInput.placeholder = localization["learning"]["newWordPlaceholder"][language];
                 newInput.setAttribute("aria-label", "new word");
                 newInput.id = "newWord-" + newIdx;
                 // newInput.setAttribute("tlID", "empty");
@@ -129,7 +129,7 @@
                 // Create a new span element
                 let newSpan1 = document.createElement("span");
                 newSpan1.className = "input-group-text d-flex align-items-center justify-content-center col-2";
-                newSpan1.innerHTML = 'means <i class="bi bi-caret-right"></i>';
+                newSpan1.innerHTML = localization["learning"]["means"][language]+' <i class="bi bi-caret-right"></i>';
 
                 // Create another new span element
                 let newSpan2 = document.createElement("span");
@@ -196,16 +196,17 @@
             }
 
             getLocalization().then(function(result) {
-                var language = result.language;
-                var localization = result.localization;
+                language = result.language;
+                localization = result.localization;
+                loadVocabularies();
             }).catch(function(error) {
                 console.error("Error: ", error);
             });
             
             // newWordListener();
-            window.onload = (event) => {
-                loadVocabularies();
-            };
+            // window.onload = (event) => {
+            //     loadVocabularies();
+            // };
         </script>
 
     </body>

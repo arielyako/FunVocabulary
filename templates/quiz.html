@@ -13,7 +13,7 @@
                 {%endfor%}
             </div>
             <div id="feedbackContainer"></div>
-            <button class="btn btn-primary mt-3 px-4 rounded-pill" id="submitButton" disabled="true">submit</button>              
+            <button class="btn btn-primary mt-3 px-4 rounded-pill learn-button" id="submitButton" disabled="true">{{config.localization["quiz"]["submitButton"][session["language"]]}}</button>              
         </div>
     </body>
     <script>
@@ -110,9 +110,9 @@
                         });
                         //create retry button
                         retryButton=document.createElement("button");
-                        retryButton.className="btn btn-primary mt-3 px-4 rounded-pill";
+                        retryButton.className="btn btn-primary mt-3 px-4 rounded-pill learn-button";
                         retryButton.id="retryButton"
-                        retryButton.innerText="retry"
+                        retryButton.innerText=localization["quiz"]["retryButton"][language]
                         submitButton.parentNode.replaceChild(retryButton, submitButton);
 
                         //display result
@@ -142,7 +142,7 @@
             submitButton=document.createElement("button");
             submitButton.className="btn btn-primary mt-3 px-4 rounded-pill";
             submitButton.id="submitButton";
-            submitButton.innerText="submit";
+            submitButton.innerText=localization["quiz"]["submitButton"][language];
 
             
 
@@ -156,9 +156,17 @@
 
         }
         
-        window.onload=function(event){
+        getLocalization().then(function(result) {
+            language = result.language;
+            localization = result.localization;
             loadQuiz();
-        }
+        }).catch(function(error) {
+            console.error("Error: ", error);
+        });
+
+        // window.onload=function(event){
+        //     loadQuiz();
+        // }
         
     </script>
 </html>

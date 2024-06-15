@@ -40,7 +40,7 @@
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-3 d-none " style="transition: 0.5s;" id="photoListContainer">
             
 
-                <div class="col p-0 p-md-2" id="addPhotoButton">
+                <div class="col p-0 p-md-2 d-none d-md-block" id="addPhotoButton">
                     <div class="card add-essay pictureUploadCard h-100 PhotoUploadCard rounded-4" data-bs-toggle="modal" data-bs-target="#photoUploadWindow" style="min-height: 380px;">
                         <div class="card-body d-flex flex justify-content-center align-items-center">
                             <p class="fs-1 text-body-tertiary"><i class="bi bi-image-fill"></i></i>+</p>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
 
-                <button data-bs-toggle="modal" data-bs-target="#photoUploadWindow" class="btn btn-primary d-md-none position-fixed bottom-0 rounded-pill z-3 mb-3 w-auto start-50 translate-middle-x shadow"><i class="bi bi-file-earmark-image-fill"></i>+ add photo</button>
+                <button data-bs-toggle="modal" data-bs-target="#photoUploadWindow" class="learn-button shadow p-2 btn btn-primary d-md-none position-fixed bottom-0 rounded-pill z-3 mb-3 w-auto start-50 translate-middle-x shadow"><i class="bi bi-file-earmark-image-fill"></i>+ add photo</button>
 
         </div>
         
@@ -86,9 +86,9 @@
     <!-- template -->
 
     <div class="d-none" id="templateForNewPhoto">
-        <div class="col" photoId="@@photoID@@">
-            <div class="card photoCard h-100 rounded-4 z-0">
-                <img class="card-img-top object-fit-cover album-cover rounded-top-4 z-0" src="" id="image-@@photoID@@" alt="Card image cap">
+        <div class="col p-0 p-sm-2" photoId="@@photoID@@">
+            <div class="card photoCard h-100 rounded-4 rounded-sm z-0">
+                <img class="card-img-top object-fit-cover album-cover rounded-top-4 z-0 rounded-sm" src="" id="image-@@photoID@@" alt="Card image cap">
                 <div class="card-img-overlay album-cover p-2 d-flex justify-content-end">
                     <div class="dropdown">
                         <button class="btn p-0 end-50" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -107,9 +107,9 @@
                     </p>
 
                     <!-- buttons -->
-                    <div class="row justify-content-center">
+                    <div class="row justify-content-center px-5 px-md-2">
                         <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-@@photoID@@">
-                            <a class="btn btn-primary w-100 learn-button rounded-pill" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">{{config.localization["photopage"]["goButton"][session["language"]]}}</a>
+                            <a class="btn btn-primary w-100 learn-button learn-button-hide rounded-pill" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">{{config.localization["photopage"]["goButton"][session["language"]]}}</a>
                         </div>
                     </div>
                 </div>

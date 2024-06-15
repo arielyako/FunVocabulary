@@ -129,7 +129,7 @@ def translate():
         # if newWord is None:
         #     pass
     print(translatedVocabulary)
-    return jsonify({"wordTranslation":translatedVocabulary["test_tl"],"translationID":translatedVocabulary["translationID"]})
+    return jsonify({"wordTranslation":translatedVocabulary["tl"],"translationID":translatedVocabulary["translationID"]})
 
 @app.route("/learning/loadVocabularies",methods=["GET"])
 def loadVocabularies():

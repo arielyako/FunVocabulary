@@ -42,9 +42,15 @@
 }
 
 /* Remove rounded corners for screens smaller than 'md' (768px) */
-@media (max-width: 767.98px) {
+@media (max-width: 574px) {
+    .rounded-sm {
+      border-radius: 0 !important; 
+    }
+  }
+
+  @media (max-width: 990px) {
     .rounded-md {
-      border-radius: 0;
+      border-radius: 0 !important; 
     }
   }
   
@@ -59,9 +65,9 @@
 
   @media (min-width: 992px) {
 
-    .rounded-md {
+    /* .rounded-md {
         border-radius: 1rem;
-      }
+      } */
     
     .photo-and-description{
         height:auto;
@@ -73,7 +79,7 @@
       height:auto;
     }
     
-    .learn-button{
+    .learn-button-hide{
       visibility:hidden;
       position: relative;
       top: -20px;
@@ -81,7 +87,7 @@
       transition: all 0.2s ease-out;
     }
     
-    .photoCard:hover .learn-button{
+    .photoCard:hover .learn-button-hide{
       visibility:visible;
       top:0;
       opacity:1;

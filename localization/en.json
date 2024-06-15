@@ -15,9 +15,12 @@
     "learning":{
         "englishDescription":{"en":"English Description","zh":"English Description"},
         "newVocabularyNotes":{"en":"New Vocabulary Notes","zh":"New Vocabulary Notes"},
-        "grammarExplanation":{"en":"Grammar Explanation","zh":"Grammar Explanation"}
+        "grammarExplanation":{"en":"Grammar Explanation","zh":"Grammar Explanation"},
+        "means":{"en":"means","zh":"means"},
+        "newWordPlaceholder":{"en":"new word...","zh":"new word..."}
     },
     "quiz":{
-
+        "submitButton":{"en":"submit","zh":"submit"},
+        "retryButton":{"en":"retry","zh":"retry"}
     }
 }

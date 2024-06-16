@@ -1,7 +1,9 @@
 {   "navigationBar":{
         "myPhotos":{"en":"My Photos","zh":"我的照片"},
-        "learning":{"en":"Learning","zh":"Learning"},
-        "quiz":{"en":"Quiz","zh":"Quiz"}
+        "learning":{"en":"Learning","zh":"學習"},
+        "quiz":{"en":"Quiz","zh":"測驗"},
+        "darkMode":{"en":"dark mode","zh":"深色模式"},
+        "logout":{"en":"logout","zh":"登出"}
     },
     "photopage":{
         "uploadWindowTitle":{"en":"Upload Your Photo","zh":"Upload Your Photo"},
@@ -10,7 +12,9 @@
         "goButton":{"en":"go","zh":"去"},
         "shareButton":{"en":"share","zh":"share"},
         "copyLinkButton":{"en":"copy link","zh":"copy link"},
-        "deleteButton":{"en":"delete","zh":"delete"}
+        "deleteButton":{"en":"delete","zh":"delete"},
+        "header":{"en":"Welcome to EnviroLingual","zh":"Welcome to EnviroLingual"},
+        "subHeader1":{"en":"learn by upload some photos! AI will write your photo's description for you. Click the button in the photo to start learning with that photo","zh":"..."}
     },
     "learning":{
         "englishDescription":{"en":"English Description","zh":"English Description"},
@@ -21,6 +25,7 @@
     },
     "quiz":{
         "submitButton":{"en":"submit","zh":"submit"},
-        "retryButton":{"en":"retry","zh":"retry"}
+        "retryButton":{"en":"retry","zh":"retry"},
+        "quizInputPlaceholder":{"en":"English word...","zh":"English word..."}
     }
 }

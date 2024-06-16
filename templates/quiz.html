@@ -35,10 +35,11 @@
                 let newInput = document.createElement("input");
                 newInput.type = "text";
                 newInput.className = "form-control text-center col-5";
-                newInput.placeholder = "English word...";
+                newInput.placeholder = localization["quiz"]["quizInputPlaceholder"][language];
                 newInput.setAttribute("aria-label", "english word");
                 newInput.id = "englishWord-" + idx;
                 newInput.setAttribute("tlID", translationID);
+                newInput.setAttribute("autocomplete","off");
 
                 // Append the input and span elements to the new div element
                 newElement.appendChild(newSpan1);

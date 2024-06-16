@@ -32,9 +32,9 @@ class grammar:
             "en":f"""sentence: {session["learning_photoDescription"]}
                     please explain about the tense and part-of-speech of that sentences. Make sure the explanation is very simple and understandable by elementary schooler.
                 """,
-            "zh":f"""sentence: {session["learning_photoDescription"]}
-                    please explain about the tense and part-of-speech of that sentences. Make sure the explanation is very simple and understandable by elementary schooler.
-                    Explain it in traditional chinese
+            "zh":f"""you are a english teacher for children who speaks traditional chinese. Teach them about part-of-speech of this sentence: " {session["learning_photoDescription"]} "
+
+                    You should explain it using Traditional Chinese
                 """
         }
 
@@ -45,9 +45,9 @@ class grammar:
         )
 
         completion = client.chat.completions.create(
-        model="microsoft/phi-3-mini-128k-instruct",
+        model="mistralai/mixtral-8x7b-instruct-v0.1",
         messages=[{"role":"user","content":prompt[session["language"]]}],
-        temperature=0.5,
+        temperature=0,
         top_p=1,
         max_tokens=1024,
         stream=True

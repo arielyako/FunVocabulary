@@ -44,7 +44,7 @@ def home():
         session["theme"]="dark"
     session["username"]="beta Tester"
     if "language" not in session:
-        session["language"]="en"
+        session["language"]="zh"
 
     if "localization" not in app.config:
         try:

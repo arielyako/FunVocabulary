@@ -87,7 +87,7 @@
 
     <!-- template -->
 
-    <div class="d-none" id="templateForNewPhoto">
+    <!-- <div class="d-none" id="templateForNewPhoto">
         <div class="col p-0 p-sm-2" photoId="@@photoID@@">
             <div class="card photoCard h-100 rounded-4 rounded-sm z-0">
                 <img class="card-img-top object-fit-cover album-cover rounded-top-4 z-0 rounded-sm" src="" id="image-@@photoID@@" alt="Card image cap">
@@ -108,7 +108,6 @@
                         @@description@@
                     </p>
 
-                    <!-- buttons -->
                     <div class="row justify-content-center px-5 px-md-2">
                         <div class="row w-100 g-2 g-sm-col-2" id="editButtonContainer-@@photoID@@">
                             <a class="btn btn-primary w-100 learn-button learn-button-hide rounded-pill" id="editDescirptionButton-@@photoID@@" href="/learning/@@photoID@@">{{config.localization["photopage"]["goButton"][session["language"]]}}</a>
@@ -117,40 +116,131 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 
 
     <script>
+        function appendNewPhoto2(photoID, photoDescription_byModel, photoDirectory){
+            // Create elements
+            var col = document.createElement('div');
+            var card = document.createElement('div');
+            var img = document.createElement('img');
+            var overlay = document.createElement('div');
+            var dropdown = document.createElement('div');
+            var button = document.createElement('button');
+            var ul = document.createElement('ul');
+            var li1 = document.createElement('li');
+            var a1 = document.createElement('a');
+            var i1 = document.createElement('i');
+            var li2 = document.createElement('li');
+            var a2 = document.createElement('a');
+            var i2 = document.createElement('i');
+            var li3 = document.createElement('li');
+            var a3 = document.createElement('a');
+            var i3 = document.createElement('i');
+            var body = document.createElement('div');
+            var p = document.createElement('p');
+            var row1 = document.createElement('div');
+            var row2 = document.createElement('div');
+            var a4 = document.createElement('a');
+
+            // Set attributes and content
+            col.className = 'col p-0 p-sm-2';
+            col.setAttribute('photoId', photoID);
+            card.className = 'card photoCard h-100 rounded-4 rounded-sm z-0';
+            img.className = 'card-img-top object-fit-cover album-cover rounded-top-4 z-0 rounded-sm';
+            img.id = 'image-' + photoID;
+            img.alt = 'Card image cap';
+            img.src=photoDirectory;
+            overlay.className = 'card-img-overlay album-cover p-2 d-flex justify-content-end';
+            dropdown.className = 'dropdown';
+            button.className = 'btn p-0 end-50';
+            button.type = 'button';
+            button.setAttribute('data-bs-toggle', 'dropdown');
+            button.setAttribute('aria-expanded', 'false');
+            i1.className = 'bi bi-share-fill';
+            a1.href = '#';
+            a1.appendChild(i1);
+            a1.appendChild(document.createTextNode(' ' + localization["photopage"]["shareButton"][language]));
+            li1.appendChild(a1);
+            i2.className = 'bi bi-link';
+            a2.href = '#';
+            a2.appendChild(i2);
+            a2.appendChild(document.createTextNode(' ' + localization["photopage"]["copyLinkButton"][language]));
+            li2.appendChild(a2);
+            i3.className = 'bi bi-trash-fill';
+            a3.href = '#';
+            a3.className = 'text-danger';
+            a3.appendChild(i3);
+            a3.appendChild(document.createTextNode(' ' + localization["photopage"]["deleteButton"][language]));
+            li3.appendChild(a3);
+            ul.className = 'dropdown-menu z-3';
+            ul.setAttribute('aria-labelledby', 'dropdownMenuButton');
+            ul.appendChild(li1);
+            ul.appendChild(li2);
+            ul.appendChild(li3);
+            dropdown.appendChild(button);
+            dropdown.appendChild(ul);
+            overlay.appendChild(dropdown);
+            body.className = 'card-body';
+            p.className = 'card-text user-select-none';
+            p.style.height = '100px';
+            p.style.overflowY = 'auto';
+            p.id = 'photoDescription-' + photoID;
+            p.textContent = photoDescription_byModel;
+            row1.className = 'row justify-content-center px-5 px-md-2';
+            row2.className = 'row w-100 g-2 g-sm-col-2';
+            row2.id = 'editButtonContainer-' + photoID;
+            a4.className = 'btn btn-primary w-100 learn-button learn-button-hide rounded-pill';
+            a4.id = 'editDescirptionButton-' + photoID;
+            a4.href = '/learning/' + photoID;
+            a4.textContent = localization["photopage"]["goButton"][language];
+            row2.appendChild(a4);
+            row1.appendChild(row2);
+            body.appendChild(p);
+            body.appendChild(row1);
+            card.appendChild(img);
+            card.appendChild(overlay);
+            card.appendChild(body);
+            col.appendChild(card);
+
+            console.log("success append");
+
+            return col;
+    }
         
 
-        function appendNewPhoto(photoID, photoDescription_byModel, photoDirectory){
-            var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
-            var photoListContainer = document.getElementById("photoListContainer");
-            var newPhotoCard = photoCardTemplate.replace(/@@photoID@@/g, photoID);
+        // function appendNewPhoto(photoID, photoDescription_byModel, photoDirectory){
+        //     var photoCardTemplate = document.getElementById("templateForNewPhoto").innerHTML;
+        //     var photoListContainer = document.getElementById("photoListContainer");
+        //     var newPhotoCard = photoCardTemplate.replace(/@@photoID@@/g, photoID);
 
 
-            // Get the element before which you want to insert your new element
-            var beforeElement = document.getElementById("addPhotoButton");
-            console.log(beforeElement)
+        //     // Get the element before which you want to insert your new element
+        //     var beforeElement = document.getElementById("addPhotoButton");
+        //     console.log(beforeElement)
 
-            // Use insertBefore to insert the new element
-            beforeElement.insertAdjacentHTML('beforebegin', newPhotoCard);
+        //     // Use insertBefore to insert the new element
+        //     beforeElement.insertAdjacentHTML('beforebegin', newPhotoCard);
 
 
-            document.getElementById("photoDescription-"+photoID).innerHTML = photoDescription_byModel;
-            document.getElementById("image-"+photoID).src = photoDirectory;
-        }
+        //     document.getElementById("photoDescription-"+photoID).innerHTML = photoDescription_byModel;
+        //     document.getElementById("image-"+photoID).src = photoDirectory;
+        // }
 
 
         function loadPhoto(){
-            $.ajax({
+            return $.ajax({
                 url:'/action/loadPhoto',
                 type:'GET',
                 success:function(response){
                     document.getElementById("photoListPlaceholder").classList.add("d-none");
-                    document.getElementById("photoListContainer").classList.remove("d-none");
+                    var photoListContainer=document.getElementById("photoListContainer");
+                    photoListContainer.classList.remove("d-none");
+                    var beforeElement = document.getElementById("addPhotoButton");
                     response["photos"].forEach((photo)=>{
-                        appendNewPhoto(photo["photoID"],photo["photoDescription_byModel"],photo["photoDirectory"]);
+                        let photoCard=appendNewPhoto2(photo["photoID"],photo["photoDescription_byModel"],photo["photoDirectory"]);
+                        photoListContainer.insertBefore(photoCard, beforeElement);
                     });
                 },
                 error:function(){
@@ -200,13 +290,18 @@
                             cancelUploadButton.disabled=false;
                             closeButtonUploadWindow.disabled=false;
                             fileInput.disabled=false;
+
+                            var photoListContainer=document.getElementById("photoListContainer");
+                            var beforeElement = document.getElementById("addPhotoButton");
+
                             photoUploadButton.innerHTML='upload';
                             // photoUploadWindow._config.backdrop = true;
                             // photoUploadWindow._config.keyboard = true;
                             let photoID=newPhoto["photoID"];
                             let photoDescription_byModel=newPhoto["photoDescription_byModel"];
                             let photoDirectory=newPhoto["photoDirectory"];
-                            appendNewPhoto(photoID,photoDescription_byModel,photoDirectory);
+                            let photoCard=appendNewPhoto2(photoID, photoDescription_byModel, photoDirectory);
+                            photoListContainer.insertBefore(photoCard, beforeElement);
                     },
                     error: function(error) { 
                         console.log(error);
@@ -227,16 +322,15 @@
         }
 
         getLocalization().then(function(result) {
-            var language = result.language;
-            var localization = result.localization;
+            language = result.language;
+            localization = result.localization;
             console.log(language, localization);
-
-            uploadPhoto();
-            window.onload=function(){
-                loadPhoto();
-            }
+            
+            loadPhoto().then(function(){uploadPhoto();}).catch(function(error) {
+                console.error("Error: ", error);
+            
         }).catch(function(error) {
-            console.error("Error: ", error);
+            console.error("Error: ", error);});
         });
     
         

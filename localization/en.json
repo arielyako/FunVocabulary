@@ -6,26 +6,26 @@
         "logout":{"en":"logout","zh":"登出"}
     },
     "photopage":{
-        "uploadWindowTitle":{"en":"Upload Your Photo","zh":"Upload Your Photo"},
-        "cancelButton":{"en":"cancel","zh":"cance"},
-        "uploadButton":{"en":"upload","zh":"upload"},
-        "goButton":{"en":"go","zh":"去"},
-        "shareButton":{"en":"share","zh":"share"},
-        "copyLinkButton":{"en":"copy link","zh":"copy link"},
-        "deleteButton":{"en":"delete","zh":"delete"},
-        "header":{"en":"Welcome to EnviroLingual","zh":"Welcome to EnviroLingual"},
-        "subHeader1":{"en":"learn by upload some photos! AI will write your photo's description for you. Click the button in the photo to start learning with that photo","zh":"..."}
+        "uploadWindowTitle":{"en":"Upload Your Photo","zh":"上傳你的照片"},
+        "cancelButton":{"en":"cancel","zh":"取消"},
+        "uploadButton":{"en":"upload","zh":"上傳"},
+        "goButton":{"en":"go","zh":"前往"},
+        "shareButton":{"en":"share","zh":"分享"},
+        "copyLinkButton":{"en":"copy link","zh":"複製連結"},
+        "deleteButton":{"en":"delete","zh":"刪除"},
+        "header":{"en":"Welcome to EnviroLingual","zh":"歡迎來到 EnviroLingual"},
+        "subHeader1":{"en":"learn by upload some photos! AI will write your photo's description for you. Click the button in the photo to start learning with that photo","zh":"上傳一些照片來學習！ AI 將為您撰寫照片的描述。點擊照片中的按鈕即可開始使用該照片進行學習"}
     },
     "learning":{
-        "englishDescription":{"en":"English Description","zh":"English Description"},
-        "newVocabularyNotes":{"en":"New Vocabulary Notes","zh":"New Vocabulary Notes"},
-        "grammarExplanation":{"en":"Grammar Explanation","zh":"Grammar Explanation"},
-        "means":{"en":"means","zh":"means"},
-        "newWordPlaceholder":{"en":"new word...","zh":"new word..."}
+        "englishDescription":{"en":"English Description","zh":"英文說明"},
+        "newVocabularyNotes":{"en":"New Vocabulary Notes","zh":"新單字筆記"},
+        "grammarExplanation":{"en":"Grammar Explanation","zh":"文法解釋"},
+        "means":{"en":"means","zh":"意思"},
+        "newWordPlaceholder":{"en":"new word...","zh":"新文字..."}
     },
     "quiz":{
-        "submitButton":{"en":"submit","zh":"submit"},
-        "retryButton":{"en":"retry","zh":"retry"},
-        "quizInputPlaceholder":{"en":"English word...","zh":"English word..."}
+        "submitButton":{"en":"submit","zh":"提交"},
+        "retryButton":{"en":"retry","zh":"重新"},
+        "quizInputPlaceholder":{"en":"English word...","zh":"英文單字..."}
     }
 }

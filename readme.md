@@ -16,10 +16,13 @@ This repository is made for Technology Assisted Language Learning course's final
     1. dbDirectory: make a new file named ```envirolingual.db``` in the storage folder, copy the directory and put it in the config file
     1. rootFolder: path to the storage folder
     1. photoStorage: make another folder inside the storage folder named ```photos``` and write photos here
+1. input your nvidia API. You can generate your API key [here](https://build.nvidia.com/explore)
+1. change/add/remove supported languages if necessary
 
 ### models
 #### list of used models
 1. [BLIP Image Captioning Large](https://huggingface.co/Salesforce/blip-image-captioning-large)
+1. Mixtral 7B instruct 1.0
 #### how to put the models
 1. make a new folder in the local repo directory named ```model```
 1. make sub folders for each models
@@ -33,8 +36,16 @@ cd \directory\
 Flask run --host:"your_IP_address"
 ```
 
+### adding supported language
+1. make sure the language is supported by google translate
+2. In the config file, add the supported language. You need to fill:
+    1. language code (displayed in the system)
+    2. language full name
+    3. language code for the package (see google translate's documentation)
+3. provide UI translation in the `en.json` file
+
 ## Contributing
 Pull request are welcome. Please discuss in Issue if you have some suggestion.
 
 ## License
-not licensed yet
+this project is licensed under Creative Common (CC-BY)

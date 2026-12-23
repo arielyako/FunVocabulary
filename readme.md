@@ -1,4 +1,4 @@
-# Envirolingual
+# Fun Vocabulary
 This repository is made for Technology Assisted Language Learning course's final project. The system in this repository is designed as the instrument of that research.
 
 ## Installation and Deployment

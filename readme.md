@@ -1,6 +1,12 @@
 # Fun Vocabulary
 This repository is made for Technology Assisted Language Learning course's final project. The system in this repository is designed as the instrument of that research.
 
+<p align="center">
+  <img src="docs/Screenshot.jpg" alt="Main Interface of Fun Vocabulary" width="600">
+  <br>
+  <em>Figure 1: Main Interface of Fun Vocabulary.</em>
+</p>
+
 ## Installation and Deployment
 ### environment
 1. install python at least ver 3.9
